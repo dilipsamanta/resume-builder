@@ -93,7 +93,7 @@ Either way also removes the private Python environment. It does not remove the f
 
 ## Known limits
 
-- Used with Claude from start to finish only on Windows 11. The automated tests also pass on Linux, including PDF export with LibreOffice. PDF export with Word on a Mac has not been tested.
+- Used with Claude from start to finish only on Windows 11. The automated tests run on Windows and Linux, including PDF export with LibreOffice. macOS is not tested regularly, and PDF export with Word on a Mac has not been tested.
 - Form filling has been tested only on a local practice form, not on a real job site. Watch the browser while it works.
 - The rules about forms, such as never pressing Submit, are instructions that Claude follows. They are not a technical lock.
 - It reads `.docx` only. For `.doc` or PDF, save the file as `.docx` in Word first.

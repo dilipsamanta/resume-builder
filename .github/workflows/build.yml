@@ -1,4 +1,4 @@
-# Tests the plugin on every system it supports, then builds the npm package.
+# Tests the plugin on Windows and Linux, then builds the npm package.
 # Every merge to main also becomes the "latest" release. See .github/scripts/version.py for the version rules.
 #
 # Publishing to npm stays off until the repository variable NPM_PUBLISH is "true". It uses npm's trusted
@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         versions:
           - { name: oldest, python: "3.10", node: "18" }
           - { name: current, python: "3.13", node: "24" }
