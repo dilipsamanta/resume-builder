@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+
+# Personal data, in case the plugin is ever run from this folder
+/resume/
+/resume-extraction/
+/jd/
+/output/
+/.build-resume/
+
+# Built packages
+/dist/
+*.tgz

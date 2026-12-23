@@ -1,0 +1,14 @@
+{
+  "name": "build-resume-marketplace",
+  "description": "Marketplace for the build-resume plugin",
+  "owner": {
+    "name": "build-resume contributors"
+  },
+  "plugins": [
+    {
+      "name": "build-resume",
+      "source": "./",
+      "description": "Tailor the skills section of a Word resume to a job description, then optionally help fill in the application."
+    }
+  ]
+}

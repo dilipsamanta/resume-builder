@@ -1,0 +1,10 @@
+{
+  "name": "build-resume",
+  "displayName": "Build Resume",
+  "description": "Tailor the skills section of a Word resume to a job description without inventing anything, then optionally help fill in the online application. Never submits.",
+  "author": {
+    "name": "build-resume contributors"
+  },
+  "license": "MIT",
+  "keywords": ["resume", "cv", "job-application", "docx", "ats", "workday"]
+}

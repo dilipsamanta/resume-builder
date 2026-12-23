@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "build-resume profile",
+  "description": "Saved as resume-extraction/profile.json. Unknown keys are rejected so that sensitive answers (salary, visa status, gender and so on) cannot be saved here by accident. An unknown personal value is an empty string with status unconfirmed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source_file", "source_sha256", "personal", "work_experience", "skills"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "source_file": { "type": "string", "minLength": 1 },
+    "source_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "personal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prefix", "given_names", "middle_name", "family_name",
+        "local_given_names", "local_family_name", "preferred_name",
+        "address_line_1", "address_line_2", "address_line_3",
+        "city", "postal_code", "state", "country",
+        "email_address", "phone_device_type", "country_phone_code",
+        "phone_number", "phone_extension"
+      ],
+      "properties": {
+        "prefix": { "$ref": "#/$defs/text_field" },
+        "given_names": { "$ref": "#/$defs/text_field" },
+        "middle_name": { "$ref": "#/$defs/text_field" },
+        "family_name": { "$ref": "#/$defs/text_field" },
+        "local_given_names": { "$ref": "#/$defs/text_field" },
+        "local_family_name": { "$ref": "#/$defs/text_field" },
+        "preferred_name": { "$ref": "#/$defs/text_field" },
+        "address_line_1": { "$ref": "#/$defs/text_field" },
+        "address_line_2": { "$ref": "#/$defs/text_field" },
+        "address_line_3": { "$ref": "#/$defs/text_field" },
+        "city": { "$ref": "#/$defs/text_field" },
+        "postal_code": { "$ref": "#/$defs/text_field" },
+        "state": { "$ref": "#/$defs/text_field" },
+        "country": { "$ref": "#/$defs/text_field" },
+        "email_address": { "$ref": "#/$defs/text_field" },
+        "phone_device_type": { "$ref": "#/$defs/text_field" },
+        "country_phone_code": { "$ref": "#/$defs/text_field" },
+        "phone_number": { "$ref": "#/$defs/text_field" },
+        "phone_extension": { "$ref": "#/$defs/text_field" }
+      }
+    },
+    "work_experience": {
+      "description": "Newest first. Several titles at one company are separate entries.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["job_title", "company", "location", "currently_working", "from", "to", "role_description"],
+        "properties": {
+          "job_title": { "$ref": "#/$defs/text_field" },
+          "company": { "$ref": "#/$defs/text_field" },
+          "location": { "$ref": "#/$defs/text_field" },
+          "currently_working": { "$ref": "#/$defs/yes_no_field" },
+          "from": { "$ref": "#/$defs/month_field" },
+          "to": { "$ref": "#/$defs/month_field" },
+          "role_description": { "$ref": "#/$defs/text_field" }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "category", "source", "evidence"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "category": { "type": "string" },
+          "source": { "$ref": "#/$defs/source" },
+          "evidence": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source": { "enum": ["resume", "user"] },
+    "status": { "enum": ["confirmed", "unconfirmed", "not_applicable"] },
+    "text_field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source", "status"],
+      "properties": {
+        "value": { "type": "string" },
+        "source": { "$ref": "#/$defs/source" },
+        "status": { "$ref": "#/$defs/status" }
+      }
+    },
+    "yes_no_field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source", "status"],
+      "properties": {
+        "value": { "type": "boolean" },
+        "source": { "$ref": "#/$defs/source" },
+        "status": { "$ref": "#/$defs/status" }
+      }
+    },
+    "month_field": {
+      "description": "YYYY-MM. YYYY alone is allowed only until the user gives the month. Empty for the To date of a current job.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source", "status"],
+      "properties": {
+        "value": { "type": "string", "pattern": "^([0-9]{4}(-(0[1-9]|1[0-2]))?)?$" },
+        "source": { "$ref": "#/$defs/source" },
+        "status": { "$ref": "#/$defs/status" }
+      }
+    }
+  }
+}

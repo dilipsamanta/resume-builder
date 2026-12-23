@@ -1,0 +1,115 @@
+# Tests the plugin on every system it supports, then builds the npm package.
+# Every merge to main also becomes the "latest" release. See .github/scripts/version.py for the version rules.
+#
+# Publishing to npm stays off until the repository variable NPM_PUBLISH is "true". It uses npm's trusted
+# publishing, so no npm token is stored: https://docs.npmjs.com/trusted-publishers
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  # Runs on main wait for each other, so that no release is cut short.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, ${{ matrix.versions.name }} versions)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        versions:
+          - { name: oldest, python: "3.10", node: "18" }
+          - { name: current, python: "3.13", node: "24" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.versions.python }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.versions.node }}
+      - name: Install LibreOffice, to test PDF export
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-writer
+      - run: python -m pip install -r scripts/requirements.txt
+      - run: python -m unittest discover -s tests -v
+
+  package:
+    name: Build the npm package
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      new: ${{ steps.version.outputs.new }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the version comes from the tags and commit messages
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Set the version
+        id: version
+        run: python3 .github/scripts/version.py --write
+      - name: Validate the plugin
+        run: |
+          npm install --global @anthropic-ai/claude-code
+          claude plugin validate .
+      - name: Build
+        run: |
+          mkdir dist
+          npm pack --pack-destination dist
+      - name: Install the package and the plugin, then uninstall
+        run: |
+          npm install --global ./dist/*.tgz
+          build-resume --yes
+          claude plugin list | grep "build-resume@build-resume-marketplace"
+          build-resume uninstall
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm-package
+          path: dist/*.tgz
+          if-no-files-found: error
+
+  release:
+    name: Release as latest
+    needs: package
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.package.outputs.new == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the tag and the GitHub release
+      id-token: write # sign in to npm without a token
+    env:
+      VERSION: ${{ needs.package.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: npm-package
+          path: dist
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+      - name: Publish to npm
+        if: vars.NPM_PUBLISH == 'true'
+        run: npm publish "./dist/build-resume-$VERSION.tgz" --access public --tag latest
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "v$VERSION" dist/*.tgz --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes --latest

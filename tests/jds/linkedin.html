@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Dune Analytics Works hiring Backend Engineer</title></head>
+<body>
+<h1>Backend Engineer</h1>
+<p>Dune Analytics Works · Springfield · 2 weeks ago</p>
+<section class="description">
+  <p>We need someone who writes clear Java and knows Spring Boot.</p>
+  <div id="more"></div>
+  <button aria-label="Show more" onclick="expand(this)">Show more</button>
+</section>
+<aside><h2>Similar jobs</h2><p>PHP Developer at Elm Web Studio. Needs PHP and WordPress.</p></aside>
+<script>
+  // The rest of the job is not in the page until the button is pressed.
+  function expand(button) {
+    document.getElementById("more").innerHTML =
+      "<p>You must also know Apache Kafka and MySQL.</p><p>Experience with GraphQL is a plus.</p>";
+    button.remove();
+  }
+</script>
+</body>
+</html>

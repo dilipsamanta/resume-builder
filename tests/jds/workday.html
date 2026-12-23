@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Cloud Engineer</title></head>
+<body>
+<div id="root">Loading...</div>
+<script>
+  // Like Workday, the page is empty at first and the job arrives a moment later.
+  setTimeout(() => {
+    document.getElementById("root").innerHTML = `
+      <h2 data-automation-id="jobPostingHeader">Cloud Engineer</h2>
+      <a data-automation-id="adventureButton" href="#apply">Apply</a>
+      <dl><dt>locations</dt><dd>Springfield</dd><dt>job requisition id</dt><dd>R-000123</dd></dl>
+      <div data-automation-id="jobPostingDescription">
+        <p>Corvid Systems runs software for bird sanctuaries.</p>
+        <p><b>Required Qualifications</b></p>
+        <ul><li>AWS and Terraform</li><li>Linux administration</li><li>4 years in cloud operations</li></ul>
+        <p><b>Preferred Qualifications</b></p>
+        <ul><li>AWS Certified Solutions Architect</li><li>Ansible</li></ul>
+      </div>`;
+  }, 1500);
+</script>
+</body>
+</html>

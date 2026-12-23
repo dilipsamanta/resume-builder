@@ -1,0 +1,28 @@
+{
+  "name": "build-resume",
+  "version": "0.0.0-development",
+  "description": "Installs the build-resume plugin for Claude Code, which tailors the skills section of a Word resume to a job description.",
+  "keywords": ["claude-code", "claude-code-plugin", "resume", "cv", "job-application", "docx"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dilipsamanta/resume-builder.git"
+  },
+  "author": "build-resume contributors",
+  "bin": {
+    "build-resume": "bin/build-resume.js"
+  },
+  "files": [
+    ".claude-plugin/",
+    "bin/",
+    "schemas/",
+    "scripts/*.py",
+    "scripts/requirements.txt",
+    "skills/",
+    "CHANGELOG.md",
+    "PRIVACY.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

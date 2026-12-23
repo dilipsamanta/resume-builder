@@ -1,0 +1,19 @@
+Acme Rockets - Platform Engineer
+Springfield (hybrid)
+
+About us
+Acme Rockets is a fun, fast-moving place with free lunch and a climbing wall.
+
+What you need
+- 5+ years of software engineering experience
+- Strong Python and SQL
+- Kubernetes (K8s) in production; you will run K8s clusters every day
+- Microsoft Azure
+- Bachelor's degree in Computer Science or similar
+
+Nice to have
+- Terraform
+- Go
+- Certified Kubernetes Administrator (CKA)
+
+Acme Rockets is an equal opportunity employer.
