@@ -19,8 +19,6 @@ A [Claude Code](https://code.claude.com/docs) plugin that tailors the skills sec
 
 ## Install
 
-> The npm package is not published yet. Until it is, install from GitHub as shown below.
-
 With npm, in a terminal:
 
 ```

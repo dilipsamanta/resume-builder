@@ -1,8 +1,9 @@
 # Tests the plugin on Windows and Linux, then builds the npm package.
 # Every merge to main also becomes the "latest" release. See .github/scripts/version.py for the version rules.
 #
-# Publishing to npm stays off until the repository variable NPM_PUBLISH is "true". It uses npm's trusted
-# publishing, so no npm token is stored: https://docs.npmjs.com/trusted-publishers
+# Publishing to npm is on when the repository variable NPM_PUBLISH is "true". It signs in with the secret
+# NPM_TOKEN. If npm's trusted publishing is set up for this workflow, npm uses that and the secret can be
+# deleted: https://docs.npmjs.com/trusted-publishers
 name: Build
 
 on:
@@ -93,7 +94,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write # create the tag and the GitHub release
-      id-token: write # sign in to npm without a token
+      id-token: write # lets npm confirm that this workflow built the package
     env:
       VERSION: ${{ needs.package.outputs.version }}
     steps:
@@ -107,6 +108,8 @@ jobs:
           registry-url: https://registry.npmjs.org
       - name: Publish to npm
         if: vars.NPM_PUBLISH == 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish "./dist/build-resume-$VERSION.tgz" --access public --tag latest
       - name: Create the GitHub release
         env:
